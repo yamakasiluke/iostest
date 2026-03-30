@@ -1,19 +1,14 @@
-//
-//  iostestTests.swift
-//  iostestTests
-//
-//  Created by Liang Cheng on 2026/3/29.
-//
-
 import Testing
 @testable import iostest
 
 struct iostestTests {
+    @MainActor
+    @Test func sampleCitiesContainConsistentForecasts() async throws {
+        let cities = WeatherSnapshot.sampleCities
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
+        #expect(cities.count == 3)
+        #expect(cities.allSatisfy { $0.hourly.count >= 5 })
+        #expect(cities.allSatisfy { $0.daily.count == 5 })
+        #expect(cities.allSatisfy { $0.high >= $0.low })
     }
-
 }
